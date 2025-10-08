@@ -10,6 +10,9 @@ const Signup = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const navigate = useNavigate();
 
+  // API base URL (from Vercel env or local fallback)
+  const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
   const handleSignup = async (e) => {
     e.preventDefault();
 
@@ -19,30 +22,32 @@ const Signup = () => {
     }
 
     try {
-      const response = await axios.post("http://localhost:5000/api/auth/register", {
+      const response = await axios.post(`${API}/api/auth/register`, {
         username,
         email,
         password,
-        confirmPassword,
       });
 
       alert("Signup successful!");
       navigate("/login");
     } catch (err) {
+      console.error("Signup error:", err.response?.data || err.message);
       const error = err.response?.data?.error || "Signup failed. Try again.";
       alert(error);
     }
   };
 
   return (
-    <div className="auth-container" style={{
-      background: 'linear-gradient(135deg, #a8edea, #fed6e3)',
-      height: '100vh',
-      width: '100vw',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center'
-    }}
+    <div
+      className="auth-container"
+      style={{
+        background: "linear-gradient(135deg, #a8edea, #fed6e3)",
+        height: "100vh",
+        width: "100vw",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
     >
       <div className="auth-box">
         <h2>Sign Up</h2>
@@ -74,7 +79,7 @@ const Signup = () => {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
-          />  
+          />
           <button type="submit">Sign Up</button>
           <div className="switch-link">
             Already have an account? <Link to="/login">Login</Link>
