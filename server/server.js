@@ -22,7 +22,7 @@ mongoose.connect(process.env.MONGO_URI, {
 // ✅ CORS setup
 
 app.use(cors({
-  origin: ["https://digital-notes-application-8jj7.vercel.app"], // your Vercel URL
+  origin: ["https://digital-notes-application-8jj7-2xkjfpokr.vercel.app"], // your Vercel URL
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 }));
